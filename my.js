@@ -9,9 +9,10 @@ $(document).ready(function() {
 
   // функция для обновления ширины каждого слайда
   const updateSlideWidths = () => {
-    slides.css("flex", "");
+    const visible = perPage();
+    slides.css("flex", `0 0 ${100 / visible}%`);
   };
-
+  
   const createDots = () => {
     const dotsContainer = $(".dots");
     dotsContainer.empty();
@@ -31,7 +32,7 @@ $(document).ready(function() {
     const visible = perPage();
     const totalPages = Math.ceil(totalSlides / visible);
     if (page >= totalPages) page = totalPages - 1;
-    const offset = -(page * 100 * visible);
+    const offset = -(page * 100);
     slider.css("transform", `translateX(${offset}%)`);
     updateSlideWidths();
     createDots();
